@@ -198,6 +198,12 @@
   }
   .ring-btn:active { opacity: 0.85; }
   .ring-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+  .ring-kbd-hint {
+    text-align: center; margin-top: 6px;
+    font-family: 'Courier New', monospace;
+    font-size: 11px; text-transform: uppercase;
+    letter-spacing: 0.08em; color: var(--text-muted);
+  }
 
   /* ─── FREQUENCY CONTROLS ───────────────────── */
   .freq-controls { display: flex; flex-direction: column; gap: 12px; }
@@ -577,6 +583,7 @@
 
   <!-- Ring Button -->
   <button class="ring-btn" id="ringBtn" onclick="handleRing()">&#x25B6; Ring HushBell</button>
+  <div class="ring-kbd-hint">[SPACE / ENTER]</div>
 
   <!-- Emergent: Battery Projection -->
   <div class="emergent-card projection" id="ec-projection">
@@ -1464,6 +1471,15 @@ async function mqttToggle() {
 initPresetChips();
 probeHAL();
 setInterval(probeHAL, 30000);
+
+// ─── Keyboard shortcut: Space / Enter → ring ──────────────────────────────────
+document.addEventListener('keydown', e => {
+  if (e.key !== ' ' && e.key !== 'Enter') return;
+  const tag = document.activeElement && document.activeElement.tagName.toUpperCase();
+  if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return;
+  e.preventDefault();
+  handleRing();
+});
 </script>
 </body>
 </html>
